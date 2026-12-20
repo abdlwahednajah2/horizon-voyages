@@ -1,0 +1,706 @@
+/* ==========================================================
+   Horizon Voyages : style.css
+   1. Variables   2. Base   3. Navigation   4. Hero
+   5. Cartes      6. Filtres   7. Recherche   8. Formulaire
+   9. Footer      10. Responsive
+   ========================================================== */
+
+/* 1. VARIABLES ------------------------------------------- */
+:root {
+    --ocean:      #0b6e8a;
+    --ocean-dark: #08455a;
+    --sun:        #ff7a3d;
+    --sun-dark:   #e8631f;
+    --sand:       #fdf6ec;
+    --ink:        #1d2b36;
+    --muted:      #6b7b88;
+    --white:      #ffffff;
+    --radius:     16px;
+    --shadow:     0 8px 24px rgba(8, 69, 90, 0.12);
+    --shadow-lg:  0 16px 40px rgba(8, 69, 90, 0.22);
+}
+
+/* 2. BASE ------------------------------------------------ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    background: var(--sand);
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.2; }
+a { color: inherit; text-decoration: none; }
+
+/* Filet de sécurité : aucune image ne peut dépasser son conteneur */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.container { width: min(1100px, 92%); margin-inline: auto; }
+.section   { padding: 3rem 0 4rem; }
+
+.titre-section { font-size: 2rem; margin-bottom: 1.5rem; color: var(--ocean-dark); }
+.titre-section span {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--sun);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+}
+
+/* Boutons */
+.btn {
+    display: inline-block;
+    background: var(--sun);
+    color: var(--white);
+    font-weight: 600;
+    padding: 0.8rem 1.8rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover { background: var(--sun-dark); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(255, 122, 61, 0.4); }
+.btn-block { display: block; width: 100%; text-align: center; }
+
+/* 3. NAVIGATION ------------------------------------------ */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; }
+.logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--ocean); }
+.nav nav { display: flex; gap: 0.4rem; }
+.nav nav a {
+    padding: 0.5rem 1.1rem;
+    border-radius: 50px;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+}
+.nav nav a:hover { background: var(--sand); color: var(--ocean); }
+.nav nav a.actif { background: var(--ocean); color: var(--white); }
+
+/* 4. HERO ------------------------------------------------ */
+.hero {
+    color: var(--white);
+    text-align: center;
+    padding: 7rem 0 8rem;
+    background:
+        linear-gradient(rgba(8, 69, 90, 0.65), rgba(8, 69, 90, 0.55)),
+        url('../images/hero.jpg') center / cover no-repeat,
+        linear-gradient(135deg, var(--ocean) 0%, #12a3b4 55%, var(--sun) 120%);
+}
+.salutation {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+}
+.hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); margin-bottom: 1rem; }
+.hero-texte { max-width: 640px; margin: 0 auto 2rem; font-size: 1.1rem; opacity: 0.95; }
+
+.page-titre {
+    background: linear-gradient(135deg, var(--ocean-dark), var(--ocean));
+    color: var(--white);
+    text-align: center;
+    padding: 3.5rem 0;
+}
+.page-titre h1 { font-size: 2.6rem; }
+.page-titre p  { opacity: 0.85; }
+
+/* 5. CARTES ---------------------------------------------- */
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.8rem;
+}
+.carte {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.carte:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+
+.carte-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--ocean), var(--sun));
+}
+.carte-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+}
+.carte:hover .carte-image img { transform: scale(1.08); }
+.carte-corps { padding: 1.4rem; display: flex; flex-direction: column; flex: 1; }
+.carte-corps h3 { font-size: 1.4rem; color: var(--ocean-dark); }
+.carte-duree { color: var(--muted); font-size: 0.9rem; margin: 0.3rem 0 0.6rem; }
+.carte-desc  { font-size: 0.95rem; flex: 1; }
+
+.prix {
+    margin: 1rem 0;
+    padding-top: 1rem;
+    border-top: 1px dashed #dfe6ea;
+}
+.prix strong { display: block; font-size: 1.5rem; color: var(--sun); }
+.prix small  { color: var(--muted); }
+
+/* Badges de pack */
+.badge {
+    z-index: 1;
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 0.3rem 0.9rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--white);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.badge-Premium  { background: #8e44ad; }
+.badge-Basic    { background: #7f8c8d; }
+.badge-Standard { background: #27ae60; }
+.badge-Extra    { background: #e74c3c; }
+
+/* 6. FILTRES --------------------------------------------- */
+.filtres { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; }
+.filtres a {
+    padding: 0.5rem 1.3rem;
+    border-radius: 50px;
+    background: var(--white);
+    border: 2px solid transparent;
+    font-weight: 500;
+    box-shadow: var(--shadow);
+    transition: all 0.2s;
+}
+.filtres a:hover { border-color: var(--ocean); color: var(--ocean); }
+.filtres a.actif { background: var(--ocean); color: var(--white); }
+
+/* 7. BARRE DE RECHERCHE ---------------------------------- */
+
+/* Barre de recherche (intégrée à la page pour ne pas dépendre de style.css) */
+.barre-recherche { margin-bottom: 2.5rem; }
+
+.barre-recherche .form-recherche {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.6rem;
+    background: #ffffff;
+    border: 2px solid #0b6e8a;
+    border-radius: 50px;
+    padding: 0.45rem 0.45rem 0.45rem 1.6rem;
+    box-shadow: 0 8px 24px rgba(8, 69, 90, 0.12);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.barre-recherche .form-recherche:focus-within {
+    border-color: #ff7a3d;
+    box-shadow: 0 0 0 4px rgba(255, 122, 61, 0.22);
+}
+
+.barre-recherche .form-recherche .champ-recherche {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+    font-family: inherit;
+    font-size: 1.1rem;
+    color: #1d2b36;
+    padding: 0.9rem 0;
+}
+.barre-recherche .form-recherche .champ-recherche:focus { box-shadow: none; border: none; }
+.barre-recherche .champ-recherche::placeholder { color: #6b7b88; }
+
+.barre-recherche .btn-effacer {
+    color: #6b7b88;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: underline;
+    padding: 0.5rem;
+    white-space: nowrap;
+}
+.barre-recherche .btn-effacer:hover { color: #ff7a3d; }
+
+.barre-recherche .btn-recherche {
+    background: #0b6e8a;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    padding: 0.9rem 2.2rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s, transform 0.2s;
+}
+.barre-recherche .btn-recherche:hover { background: #ff7a3d; transform: translateY(-1px); }
+
+@media (max-width: 480px) {
+    .barre-recherche .btn-recherche { padding: 0.9rem 1.2rem; }
+}
+
+/* 8. FORMULAIRE ------------------------------------------ */
+.contact-grille { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: start; }
+
+.formulaire, .infos-contact {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.formulaire label { display: block; font-weight: 600; margin: 1rem 0 0.35rem; }
+
+/* Champs inputs, textarea et select */
+.formulaire input, .formulaire textarea, .formulaire select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid #e3e9ed;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    background-color: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.formulaire select { cursor: pointer; }
+
+.formulaire input:focus, .formulaire textarea:focus, .formulaire select:focus {
+    outline: none;
+    border-color: var(--ocean);
+    box-shadow: 0 0 0 4px rgba(11, 110, 138, 0.15);
+}
+
+/* Exception pour la case à cocher */
+.formulaire input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--ocean);
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.formulaire .btn { margin-top: 1.5rem; }
+
+/* Message d'erreur sous les champs */
+.erreur-champ {
+    color: #b3261e;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-top: 0.3rem;
+}
+
+.infos-contact h3 { color: var(--ocean-dark); margin-bottom: 1rem; }
+.infos-contact p  { margin-bottom: 0.6rem; }
+
+.alerte { padding: 1rem 1.2rem; border-radius: 10px; margin-bottom: 1rem; font-weight: 500; }
+.alerte-ok     { background: #e6f7ee; color: #1e7b4b; }
+.alerte-erreur { background: #fdecea; color: #b3261e; }
+
+/* 9. FOOTER ---------------------------------------------- */
+.site-footer { background: var(--ocean-dark); color: #cfe3ea; padding-top: 3rem; }
+.footer-grille { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
+.site-footer h4 { color: var(--white); margin-bottom: 0.8rem; font-size: 1.1rem; }
+.site-footer p  { margin-bottom: 0.4rem; font-size: 0.95rem; }
+.site-footer a:hover { color: var(--sun); }
+.copyright {
+    text-align: center;
+    margin-top: 2.5rem;
+    padding: 1.2rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.85rem;
+}
+
+/* 9b. PAGE À PROPOS -------------------------------------- */
+.apropos-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+}
+.apropos-intro > * { min-width: 0; }
+.apropos-intro p { margin-bottom: 1rem; }
+
+.apropos-image {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    overflow: hidden;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    background: linear-gradient(135deg, var(--ocean), var(--sun));
+}
+.apropos-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.bandeau-chiffres { background: var(--ocean-dark); color: var(--white); padding: 2.5rem 0; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; text-align: center; }
+.stat strong { display: block; font-family: 'Playfair Display', serif; font-size: 2.6rem; color: var(--sun); }
+.stat span   { opacity: 0.85; font-size: 0.95rem; }
+
+.valeur, .membre {
+    background: var(--white);
+    padding: 2rem 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.valeur:hover, .membre:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.valeur-icone { font-size: 2.5rem; margin-bottom: 0.6rem; }
+.valeur h3, .membre h3 { color: var(--ocean-dark); margin-bottom: 0.4rem; }
+.membre p { color: var(--muted); }
+
+.membre-photo {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--ocean), var(--sun));
+    display: grid;
+    place-items: center;
+    font-size: 3rem;
+}
+.membre-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+/* 10. RESPONSIVE ------------------------------------------ */
+@media (max-width: 768px) {
+    .nav { flex-direction: column; gap: 0.6rem; }
+    .hero { padding: 4.5rem 0 5rem; }
+    .contact-grille, .footer-grille, .apropos-intro { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .apropos-image { height: 260px; }
+}
+/* ========== Messages de retour ========== */
+.alerte {
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+.alerte-succes {
+    background: #e6f6ec;
+    color: #1b6b3a;
+    border: 1px solid #b6e3c6;
+}
+.alerte-erreur {
+    background: #fdeaea;
+    color: #a12a2a;
+    border: 1px solid #f3b9b9;
+}
+.alerte ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+/* ========== Formulaire ajout / modification ========== */
+.formulaire {
+    max-width: 600px;
+    display: grid;
+    gap: .6rem;
+}
+.formulaire label {
+    font-weight: 600;
+    margin-top: .6rem;
+}
+.formulaire input,
+.formulaire select,
+.formulaire textarea {
+    padding: .7rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font: inherit;
+    width: 100%;
+    box-sizing: border-box;
+}
+.formulaire button {
+    margin-top: 1rem;
+    cursor: pointer;
+}
+.lien-annuler {
+    display: inline-block;
+    margin-top: .8rem;
+    color: var(--muted, #666);
+}
+
+/* ========== Tableau d'administration ========== */
+.tableau-conteneur {
+    overflow-x: auto;
+}
+.tableau-admin {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white, #fff);
+}
+.tableau-admin th,
+.tableau-admin td {
+    padding: .8rem;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+.tableau-admin th {
+    background: #f6f6f6;
+}
+.tableau-admin .actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+.form-inline {
+    display: inline;
+    margin: 0;
+}
+.btn-danger {
+    background: #c0392b;
+    color: #fff;
+    border: 0;
+    padding: .4rem .8rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.btn-danger:hover {
+    background: #a53125;
+}
+
+/* ========== Pagination ========== */
+.pagination {
+    display: flex;
+    gap: .5rem;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+.pagination a,
+.pagination span {
+    padding: .5rem .9rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    text-decoration: none;
+}
+.pagination a:hover {
+    background: #f0f0f0;
+}
+.pagination .actif {
+    background: var(--ocean-dark, #0b5c7a);
+    color: #fff;
+    border-color: var(--ocean-dark, #0b5c7a);
+}
+/* ========== Pages inscription / connexion ========== */
+.formulaire-auth { max-width: 520px; margin: 0 auto; }
+.auth-lien { text-align: center; margin-top: 1.2rem; color: var(--muted); }
+.auth-lien a { color: var(--ocean); text-decoration: underline; }
+/* ========== En-tête : compte + barre admin ========== */
+.nav { gap: 1rem; flex-wrap: wrap; }
+.nav nav { flex-wrap: wrap; justify-content: center; }
+.nav nav a { padding: 0.45rem 0.9rem; font-size: 0.95rem; }
+
+.nav-compte {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.nav-compte form { margin: 0; }
+
+.lien-compte {
+    padding: 0.45rem 1rem;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+}
+.lien-compte:hover { background: var(--sand); color: var(--ocean); }
+.lien-compte.actif { background: var(--ocean); color: var(--white); }
+
+.btn-petit { padding: 0.45rem 1.2rem; font-size: 0.95rem; }
+
+.btn-deconnexion {
+    background: transparent;
+    color: var(--ocean);
+    border: 2px solid var(--ocean);
+    border-radius: 50px;
+    padding: 0.3rem 1rem;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.btn-deconnexion:hover { background: var(--ocean); color: var(--white); }
+
+/* Barre admin (visible seulement pour un administrateur) */
+.admin-bar { background: var(--ink); color: var(--white); }
+.admin-bar .container {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    padding: 0.45rem 0;
+}
+.admin-bar-titre {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    margin-right: 0.6rem;
+}
+.admin-bar a {
+    color: var(--white);
+    padding: 0.25rem 0.9rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+.admin-bar a:hover { background: rgba(255, 255, 255, 0.15); }
+.admin-bar a.actif { background: var(--sun); }
+
+.flash-global { padding-top: 1.5rem; }
+/* ========== Page Mon compte ========== */
+.carte-compte {
+    max-width: 560px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.carte-compte dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.9rem 1.5rem;
+    margin-bottom: 1.8rem;
+}
+.carte-compte dt { font-weight: 600; color: var(--ocean-dark); }
+.carte-compte dd { word-break: break-word; }
+
+.badge-role {
+    display: inline-block;
+    padding: 0.2rem 0.9rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--white);
+}
+.badge-role-admin  { background: #8e44ad; }
+.badge-role-membre { background: var(--ocean); }
+/* ========== Formulaire de contact : expéditeur ========== */
+.expediteur {
+    background: var(--sand);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+/* ========== Demandes de réservation (admin) ========== */
+.statut {
+    display: inline-block;
+    padding: 0.2rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.statut-attente { background: #fff1e0; color: #b35c00; }
+.statut-traitee { background: #e6f6ec; color: #1b6b3a; }
+
+.message-extrait { max-width: 240px; color: var(--muted); font-size: 0.9rem; }
+
+.detail-demande {
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+    background: var(--white);
+    padding: 1.5rem 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.detail-demande p { margin-bottom: 0.4rem; }
+.message-client {
+    background: var(--sand);
+    border-radius: 10px;
+    padding: 1rem;
+    white-space: pre-line;
+    word-break: break-word;
+}
+/* ========== Mes demandes (page compte) ========== */
+.mes-demandes { max-width: 760px; margin: 3rem auto 0; }
+
+.demande-carte {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem 1.8rem;
+    margin-bottom: 1.2rem;
+}
+.demande-carte header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.demande-carte h3 { font-size: 1.15rem; color: var(--ocean-dark); }
+.demande-carte small { color: var(--muted); }
+.demande-carte .message-client { margin-bottom: 1rem; }
+
+.reponse-admin {
+    background: #eaf6f9;
+    border-left: 4px solid var(--ocean);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+}
+.reponse-admin p { margin-top: 0.4rem; white-space: pre-line; word-break: break-word; }
+.attente-reponse { color: var(--muted); font-size: 0.95rem; }
+/* ========== Dernier voyage consulté (cookie) ========== */
+.reprise {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    background: var(--white);
+    border-left: 4px solid var(--sun);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 0.9rem 1.2rem;
+    margin-bottom: 2rem;
+}
